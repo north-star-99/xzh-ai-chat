@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #ffffff;
+  --sidebar-bg: #f9fafb;
+  --border: #e5e7eb;
+  --text: #111827;
+  --text-muted: #6b7280;
+  --user-bubble: #2563eb;
+  --ai-bubble: #f3f4f6;
+}
+
+.dark {
+  --bg: #000000;
+  --sidebar-bg: #000000;
+  --border: #1f2937;
+  --text: #e5e5e5;
+  --text-muted: #9ca3af;
+  --user-bubble: #2563eb;
+  --ai-bubble: #111827;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(150,150,150,0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(150,150,150,0.5); }
+
+/* Markdown 渲染样式 */
+.prose { max-width: none; }
+.prose pre {
+  background: #0d1117 !important;
+  border-radius: 8px;
+  padding: 16px;
+  overflow-x: auto;
+  margin: 12px 0;
+}
+.prose code:not(pre code) {
+  background: rgba(135,131,120,0.15);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.875em;
+  font-family: "SF Mono", "Fira Code", Consolas, monospace;
+}
+.prose p { margin: 8px 0; }
+.prose ul, .prose ol { margin: 8px 0; padding-left: 24px; }
+.prose li { margin: 4px 0; }
+.prose h1, .prose h2, .prose h3, .prose h4 { margin: 16px 0 8px; font-weight: 600; }
+.prose h1 { font-size: 1.5em; }
+.prose h2 { font-size: 1.3em; }
+.prose h3 { font-size: 1.15em; }
+.prose blockquote {
+  border-left: 3px solid var(--border);
+  padding-left: 12px;
+  color: var(--text-muted);
+  margin: 12px 0;
+}
+.prose table {
+  border-collapse: collapse;
+  margin: 12px 0;
+  width: 100%;
+}
+.prose th, .prose td {
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.prose th { background: var(--ai-bubble); font-weight: 600; }
+.prose a { color: #60a5fa; text-decoration: none; }
+.prose a:hover { text-decoration: underline; }
+
+/* 暗色主题 prose */
+.prose-invert { color: #d1d5db; }
+.prose-invert h1, .prose-invert h2, .prose-invert h3, .prose-invert h4 { color: #f3f4f6; }
+.prose-invert code:not(pre code) { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+.prose-invert blockquote { border-left-color: #374151; color: #9ca3af; }
+.prose-invert th { background: #1f2937; }
+.prose-invert td { border-color: #374151; }
+
+/* 打字机动画 */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+.cursor-blink::after {
+  content: "▊";
+  animation: blink 1s infinite;
+  color: #007AFF;
+  margin-left: 2px;
+}
+
+/* 淡入 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeIn 0.3s ease-out; }
+
+/* 开屏粒子动画 */
+@keyframes particleUp {
+  0%   { transform: translateY(0) scale(1); opacity: 0; }
+  10%  { opacity: 0.8; }
+  90%  { opacity: 0.6; }
+  100% { transform: translateY(-100vh) scale(0.3); opacity: 0; }
+}
+@keyframes particleDrift {
+  0%   { transform: translateX(0); }
+  25%  { transform: translateX(30px); }
+  50%  { transform: translateX(-20px); }
+  75%  { transform: translateX(25px); }
+  100% { transform: translateX(0); }
+}
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50%      { opacity: 0.7; transform: scale(1.15); }
+}
+/*
+ * orbit：旋转容器，必须保留 translate(-50%,-50%) 否则定位失效
+ */
+@keyframes orbit {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+/* 星空粒子闪烁 */
+@keyframes starTwinkle {
+  0%   { opacity: 0.15; transform: scale(0.8); }
+  100% { opacity: 0.7;  transform: scale(1.2); }
+}
+.splash-particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* 扫描线动画 */
+@keyframes scanLine {
+  0%   { transform: translateY(0); opacity: 0.2; }
+  50%  { opacity: 0.7; }
+  100% { transform: translateY(120px); opacity: 0; }
+}
+
+/* AI形象照呼吸光晕动画 */
+@keyframes breatheGlow {
+  0%, 100% { 
+    filter: drop-shadow(0 0 30px rgba(139, 92, 246, 0.4)) 
+            drop-shadow(0 0 60px rgba(59, 130, 246, 0.2));
+    transform: scale(1);
+  }
+  50% { 
+    filter: drop-shadow(0 0 50px rgba(139, 92, 246, 0.8)) 
+            drop-shadow(0 0 100px rgba(59, 130, 246, 0.5))
+            drop-shadow(0 0 150px rgba(139, 92, 246, 0.3));
+    transform: scale(1.02);
+  }
+}
+.ai-avatar-breathe {
+  animation: breatheGlow 3s ease-in-out infinite;
+}

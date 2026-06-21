@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.env
+.env.local
+.env*.local
+*.py
+debug_snippet.txt
+start.bat
